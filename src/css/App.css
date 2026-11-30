@@ -2532,6 +2532,9 @@ a {
 
 /* Details Button (Blue button on bottom-left, matching reference) */
 .btn-card-detail {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto !important;
   align-self: flex-start;
   display: inline-flex;
   align-items: center;

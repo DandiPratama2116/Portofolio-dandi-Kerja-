@@ -31,7 +31,8 @@ function Hero({ darkMode }) {
     <section id="home" className="hero-new-container">
       <ScrollMask
         welcomeText={t.hero?.welcome || (lang === "id" ? "SELAMAT DATANG" : "WELCOME")}
-        title={t.hero?.title || "PORTFOLIO DANDI PRATAMA"}
+        title={t.hero?.title || "PORTFOLIO"}
+        name={t.hero?.name || "DANDI PRATAMA"}
         subtitle={t.hero?.subtitleLead || "SOFTWARE ENGINEER"}
         scrollHint={t.hero?.scrollHint || (lang === "id" ? "Scroll ke bawah" : "Scroll down")}
         variant="iris"

@@ -10,7 +10,8 @@ export const translations = {
     },
     hero: {
       welcome: "SELAMAT DATANG",
-      title: "PORTFOLIO DANDI PRATAMA",
+      title: "PORTFOLIO",
+      name: "DANDI PRATAMA",
       subtitleLead: "SOFTWARE ENGINEER",
       scrollHint: "Scroll ke bawah",
       role: "SOFTWARE ENGINEER",
@@ -72,7 +73,7 @@ export const translations = {
             "Merancang UI/UX situs web untuk chatbot",
             "Mempelajari sistem digunakan dalam membuat project, menggunakan .NET dan database menggunakan SQL Server"
           ],
-          skills: ["Figma", "UI/UX Design", "Prototyping", "Data Management", "Field Operations", "CCTV Monitoring"]
+          skills: ["Figma", "UI/UX Design", "Prototyping", "AI Chatbot", "ASP.NET", "SQL Server"]
         }
       ]
     },
@@ -339,6 +340,19 @@ export const translations = {
           tags: ["Golang", "Advanced Backend", "Concurrency", "Database", "MySkill"]
         },
         {
+          id: "myskill-website-development-fundamental",
+          title: "Website Development Fundamental (Specialization)",
+          issuer: "MySkill",
+          category: "backend",
+          date: "28 November 2026",
+          hours: "9 Jam (9 Materi)",
+          credential: "MS-20261128-iIfuoA30Jxx4bpPfWTFz",
+          image: "/certificates/myskill-website-development-fundamental.jpg",
+          pdf: "/certificates/myskill-website-development-fundamental.pdf",
+          desc: "Spesialisasi fundamental pengembangan website dari MySkill (Learning Path: Website & Apps Development) mencakup arsitektur web modern, fundamental frontend & backend, protokol komunikasi web, dan dasar-dasar perancangan aplikasi web.",
+          tags: ["Web Development", "Frontend", "Backend", "HTML/CSS/JS", "MySkill"]
+        },
+        {
           id: "pertamina-internship",
           title: "Kerja Praktek (Internship) PT Kilang Pertamina Internasional RU II Dumai",
           issuer: "PT Kilang Pertamina Internasional RU II Dumai",
@@ -393,7 +407,8 @@ export const translations = {
     },
     hero: {
       welcome: "WELCOME",
-      title: "PORTFOLIO DANDI PRATAMA",
+      title: "PORTFOLIO",
+      name: "DANDI PRATAMA",
       subtitleLead: "SOFTWARE ENGINEER",
       scrollHint: "Scroll down",
       role: "SOFTWARE ENGINEER",
@@ -719,6 +734,19 @@ export const translations = {
           pdf: "/certificates/myskill-advanced-golang.pdf",
           desc: "Advanced backend development specialization using Go (Golang), covering high-performance system architecture, deep concurrency patterns, query and database optimization, scalable RESTful APIs, and modern backend engineering best practices.",
           tags: ["Golang", "Advanced Backend", "Concurrency", "Database", "MySkill"]
+        },
+        {
+          id: "myskill-website-development-fundamental",
+          title: "Website Development Fundamental (Specialization)",
+          issuer: "MySkill",
+          category: "backend",
+          date: "November 28, 2026",
+          hours: "9 Hours (9 Courses)",
+          credential: "MS-20261128-iIfuoA30Jxx4bpPfWTFz",
+          image: "/certificates/myskill-website-development-fundamental.jpg",
+          pdf: "/certificates/myskill-website-development-fundamental.pdf",
+          desc: "Comprehensive website development fundamental specialization from MySkill (Website & Apps Development Learning Path) completed in 9 hours across 9 courses, covering modern web architecture, frontend and backend fundamentals, web protocols, and core web application development principles.",
+          tags: ["Web Development", "Frontend", "Backend", "HTML/CSS/JS", "MySkill"]
         },
         {
           id: "pertamina-internship",

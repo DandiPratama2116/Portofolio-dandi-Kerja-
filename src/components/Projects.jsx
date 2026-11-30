@@ -37,6 +37,7 @@ function Projects() {
   // Mouse & Touch drag state + Smooth Momentum Physics
   const isDraggingRef = useRef(false);
   const hasDraggedRef = useRef(false);
+  const touchStartPosRef = useRef({ x: 0, y: 0 });
   const lastXRef = useRef(0);
   const lastTimeRef = useRef(0);
   const velocityRef = useRef(0);
@@ -557,38 +558,51 @@ function Projects() {
   // Slider Mouse & Touch Drag Handlers (Geser mulus tanpa putus-putus dan tanpa jedag-jedag)
   const handleMouseDown = (e) => {
     if (e.button !== 0) return;
+    // Jika user mengklik tombol "Details" atau link, biarkan event klik berjalan tanpa drag
+    if (e.target.closest("button, a, .btn-card-detail")) {
+      return;
+    }
+
     const slider = sliderRef.current;
     if (!slider) return;
 
     cancelMomentum();
     isDraggingRef.current = true;
     hasDraggedRef.current = false;
-    lastXRef.current = e.pageX;
+    const startX = e.pageX;
+    lastXRef.current = startX;
     lastTimeRef.current = performance.now();
     velocityRef.current = 0;
-    slider.classList.add("is-dragging");
+    let dragThresholdPassed = false;
 
     const onMouseMove = (moveEvent) => {
       if (!isDraggingRef.current) return;
       const currentX = moveEvent.pageX;
-      const deltaX = currentX - lastXRef.current;
-      const now = performance.now();
-      const dt = now - lastTimeRef.current;
+      const totalDelta = Math.abs(currentX - startX);
 
-      if (Math.abs(deltaX) > 2) {
+      // Hanya anggap sebagai gesture drag jika cursor bergerak lebih dari 5px
+      if (!dragThresholdPassed && totalDelta > 5) {
+        dragThresholdPassed = true;
         hasDraggedRef.current = true;
+        slider.classList.add("is-dragging");
       }
 
-      if (dt > 0) {
-        const instantVelocity = deltaX / dt;
-        velocityRef.current = velocityRef.current * 0.35 + instantVelocity * 0.65;
+      if (dragThresholdPassed) {
+        const deltaX = currentX - lastXRef.current;
+        const now = performance.now();
+        const dt = now - lastTimeRef.current;
+
+        if (dt > 0) {
+          const instantVelocity = deltaX / dt;
+          velocityRef.current = velocityRef.current * 0.35 + instantVelocity * 0.65;
+        }
+
+        lastXRef.current = currentX;
+        lastTimeRef.current = now;
+
+        // Delta shift: tidak akan pernah meloncat saat infinite wrap terjadi
+        slider.scrollLeft -= deltaX;
       }
-
-      lastXRef.current = currentX;
-      lastTimeRef.current = now;
-
-      // Delta shift: tidak akan pernah meloncat saat infinite wrap terjadi
-      slider.scrollLeft -= deltaX;
     };
 
     const onMouseUp = () => {
@@ -597,43 +611,63 @@ function Projects() {
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);
 
-      // Inersia momentum halus saat dilepas dengan kecepatan tinggi
-      const initVelocity = velocityRef.current;
-      if (Math.abs(initVelocity) > 0.2) {
-        let v = initVelocity * 14;
-        const friction = 0.94;
-        const stepMomentum = () => {
-          if (Math.abs(v) < 0.3 || isDraggingRef.current) {
-            momentumRafRef.current = null;
-            return;
-          }
-          slider.scrollLeft -= v;
-          v *= friction;
+      if (dragThresholdPassed) {
+        // Inersia momentum halus saat dilepas dengan kecepatan tinggi
+        const initVelocity = velocityRef.current;
+        if (Math.abs(initVelocity) > 0.2) {
+          let v = initVelocity * 14;
+          const friction = 0.94;
+          const stepMomentum = () => {
+            if (Math.abs(v) < 0.3 || isDraggingRef.current) {
+              momentumRafRef.current = null;
+              return;
+            }
+            slider.scrollLeft -= v;
+            v *= friction;
+            momentumRafRef.current = requestAnimationFrame(stepMomentum);
+          };
           momentumRafRef.current = requestAnimationFrame(stepMomentum);
-        };
-        momentumRafRef.current = requestAnimationFrame(stepMomentum);
+        }
       }
+
+      // Beri sedikit jeda agar tidak menghalangi klik card
+      setTimeout(() => {
+        hasDraggedRef.current = false;
+      }, 50);
     };
 
     window.addEventListener("mousemove", onMouseMove);
     window.addEventListener("mouseup", onMouseUp);
   };
 
-  const handleTouchStart = () => {
+  const handleTouchStart = (e) => {
+    if (e.target.closest("button, a, .btn-card-detail")) {
+      return;
+    }
     cancelMomentum();
     isDraggingRef.current = true;
     hasDraggedRef.current = false;
+    if (e.touches && e.touches[0]) {
+      touchStartPosRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }
   };
 
-  const handleTouchMove = () => {
-    hasDraggedRef.current = true;
+  const handleTouchMove = (e) => {
+    if (!isDraggingRef.current) return;
+    if (e.touches && e.touches[0]) {
+      const dx = Math.abs(e.touches[0].clientX - touchStartPosRef.current.x);
+      const dy = Math.abs(e.touches[0].clientY - touchStartPosRef.current.y);
+      if (dx > 8 || dy > 8) {
+        hasDraggedRef.current = true;
+      }
+    }
   };
 
   const handleTouchEnd = () => {
     isDraggingRef.current = false;
     setTimeout(() => {
       hasDraggedRef.current = false;
-    }, 120);
+    }, 80);
   };
 
   // Slider Arrow Navigation - Menuju ke Card Tengah
