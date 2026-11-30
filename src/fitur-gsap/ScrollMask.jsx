@@ -38,7 +38,8 @@ export default function ScrollMask({
   src = "",
   alt = "Portfolio Visual",
   welcomeText = "SELAMAT DATANG",
-  title = "PORTFOLIO DANDI PRATAMA",
+  title = "PORTFOLIO",
+  name = "DANDI PRATAMA",
   subtitle = "SOFTWARE ENGINEER",
   scrollHint = "Scroll ke bawah",
   variant = "iris",
@@ -56,6 +57,10 @@ export default function ScrollMask({
   const mediaRef = useRef(null);
   const introOverlayRef = useRef(null);
   const hintRef = useRef(null);
+
+  // Normalisasi judul 2 baris: "PORTFOLIO" dan "DANDI PRATAMA"
+  const displayTitle = title === "PORTFOLIO DANDI PRATAMA" ? "PORTFOLIO" : (title || "PORTFOLIO");
+  const displayName = name || (title === "PORTFOLIO DANDI PRATAMA" ? "DANDI PRATAMA" : "");
 
   const applyProgress = useCallback((p) => {
     const frame = maskFrameRef.current;
@@ -115,14 +120,12 @@ export default function ScrollMask({
         delay: 0.1,
       });
 
-      // 1. Teks SELAMAT DATANG / WELCOME tampil halus dan tenang tanpa animasi lompat
       entranceTl.fromTo(
         ".welcome-lead-wrapper",
         { y: -16, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }
       );
 
-      // 2. Setiap huruf PORTFOLIO DANDI PRATAMA lompat dari atas satu per satu
       entranceTl.fromTo(
         ".jump-char-title",
         {
@@ -148,7 +151,6 @@ export default function ScrollMask({
         "-=0.2"
       );
 
-      // 3. Setiap huruf SOFTWARE ENGINEER lompat dari atas satu per satu
       entranceTl.fromTo(
         ".jump-char-subtitle",
         {
@@ -197,7 +199,7 @@ export default function ScrollMask({
     applyProgress(0);
 
     return () => ctx.revert();
-  }, [applyProgress, scrollLength, title, welcomeText, subtitle]);
+  }, [applyProgress, scrollLength, title, name, welcomeText, subtitle]);
 
   return (
     <div
@@ -226,14 +228,33 @@ export default function ScrollMask({
         <div ref={introOverlayRef} className="scroll-mask-welcome-overlay">
           {welcomeText && (
             <div className="welcome-lead-wrapper">
-              <span className="welcome-headline-lead">
-                {welcomeText}
-              </span>
+              <div className="welcome-badge-pill">
+                <svg
+                  className="welcome-badge-star"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="14"
+                  height="14"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2 Q12 12 2 12 Q12 12 12 22 Q12 12 22 12 Q12 12 12 2 Z" />
+                </svg>
+                <span className="welcome-badge-text">
+                  {welcomeText}
+                </span>
+              </div>
             </div>
           )}
 
           <h1 className="welcome-main-title">
-            {renderAnimatedLetters(title, "jump-char-title", "jump-word-title")}
+            <span className="welcome-title-line">
+              {renderAnimatedLetters(displayTitle, "jump-char-title", "jump-word-title")}
+            </span>
+            {displayName && (
+              <span className="welcome-title-line welcome-name-line">
+                {renderAnimatedLetters(displayName, "jump-char-title", "jump-word-title")}
+              </span>
+            )}
           </h1>
 
           {subtitle && (

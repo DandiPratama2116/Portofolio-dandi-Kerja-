@@ -19,6 +19,22 @@
   justify-content: center;
   padding: 0 16px;
   pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
+}
+
+/* Sembunyikan navbar saat belum di-scroll */
+.navbar-wrapper.nav-hidden {
+  opacity: 0 !important;
+  transform: translateY(-40px) !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Munculkan navbar saat sudah di-scroll */
+.navbar-wrapper.nav-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  visibility: visible !important;
 }
 
 /* ── Main Navbar Container: Transparent Border & Translucent Glass ── */

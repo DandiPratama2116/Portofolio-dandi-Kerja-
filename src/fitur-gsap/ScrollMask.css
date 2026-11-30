@@ -91,41 +91,79 @@
   box-sizing: border-box;
 }
 
-/* Welcome Headline Lead ("SELAMAT DATANG" / "WELCOME" Tenang & Bersih) */
+/* Welcome Pill Badge (Persis Screenshot Attachment: Rounded pill, star icon, cyan glow) */
 .welcome-lead-wrapper {
-  margin-bottom: 12px;
+  margin-bottom: clamp(14px, 2.5vh, 22px);
   user-select: none;
+  display: flex;
+  justify-content: center;
 }
 
-.welcome-headline-lead {
+.welcome-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 26px;
+  border-radius: 9999px;
+  background: rgba(6, 18, 38, 0.75);
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.28), inset 0 0 12px rgba(56, 189, 248, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.welcome-badge-pill:hover {
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.45), inset 0 0 16px rgba(56, 189, 248, 0.2);
+}
+
+.welcome-badge-star {
+  color: #38bdf8;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
+}
+
+.welcome-badge-text {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
-  font-weight: 700;
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   color: #38bdf8;
   margin: 0;
-  text-shadow: 0 0 16px rgba(56, 189, 248, 0.65), 0 2px 10px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
   display: inline-block;
   cursor: default;
 }
 
-/* Judul Utama: "PORTFOLIO DANDI PRATAMA" (Font Poppins, 800 Extra Bold) */
+/* Judul Utama Terpisah 2 Baris:
+   Baris 1: "PORTFOLIO"
+   Baris 2: "DANDI PRATAMA" */
 .welcome-main-title {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(2rem, 5.5vw, 4.4rem);
+  font-size: clamp(2.2rem, 5.8vw, 4.6rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.12;
   letter-spacing: -0.015em;
   color: #ffffff;
   margin: 0 auto;
   text-align: center;
   max-width: 980px;
   text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 0 45px rgba(56, 189, 248, 0.22);
-  white-space: normal;
-  word-break: break-word;
   text-transform: uppercase;
   user-select: none;
+}
+
+.welcome-title-line {
+  display: block;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.welcome-name-line {
+  margin-top: 4px;
 }
 
 /* Subtitle: "SOFTWARE ENGINEER" */
@@ -272,18 +310,32 @@
   }
 
   .welcome-lead-wrapper {
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
-  .welcome-headline-lead {
-    font-size: clamp(0.85rem, 3.8vw, 1.05rem);
-    letter-spacing: 0.22em;
+  .welcome-badge-pill {
+    padding: 6px 18px;
+    gap: 8px;
+  }
+
+  .welcome-badge-text {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+  }
+
+  .welcome-badge-star {
+    width: 12px;
+    height: 12px;
   }
 
   .welcome-main-title {
-    font-size: clamp(1.65rem, 6.8vw, 2.3rem);
-    line-height: 1.2;
+    font-size: clamp(1.8rem, 7.8vw, 2.7rem);
+    line-height: 1.15;
     padding: 0 8px;
+  }
+
+  .welcome-title-line {
+    white-space: normal;
   }
 
   .welcome-subtitle {
@@ -299,8 +351,18 @@
 }
 
 @media (max-width: 480px) {
+  .welcome-badge-pill {
+    padding: 5px 16px;
+    gap: 7px;
+  }
+
+  .welcome-badge-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+  }
+
   .welcome-main-title {
-    font-size: clamp(1.42rem, 6.2vw, 1.85rem);
+    font-size: clamp(1.6rem, 7.5vw, 2.15rem);
   }
 }
 

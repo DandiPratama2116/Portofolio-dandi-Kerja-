@@ -131,14 +131,18 @@ function KintonCloudSVG() {
 function Navbar({ activeSection, scrollTo, darkMode, setDarkMode, menuOpen, setMenuOpen }) {
   const { lang, setLang, t } = useLanguage();
   const navRef = useRef(null);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  // Wire scrolled class untuk transisi background saat scroll
+  // Sembunyikan navbar saat belum di-scroll, munculkan saat sudah di-scroll
   useEffect(() => {
     const onScroll = () => {
+      const scrolled = window.scrollY > 40;
+      setIsScrolled(scrolled);
       if (navRef.current) {
-        navRef.current.classList.toggle("scrolled", window.scrollY > 10);
+        navRef.current.classList.toggle("scrolled", scrolled);
       }
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -174,9 +178,10 @@ function Navbar({ activeSection, scrollTo, darkMode, setDarkMode, menuOpen, setM
   };
 
   const navItems = ["home", "about", "skills", "projects", "certificate", "contact"];
+  const isNavVisible = isScrolled || menuOpen;
 
   return (
-    <header className="navbar-wrapper">
+    <header className={`navbar-wrapper ${isNavVisible ? "nav-visible" : "nav-hidden"}`}>
       <nav className="navbar dragonball-nav" id="navbar" ref={navRef} aria-label="Main Navigation">
         <div className="nav-inner">
           {/* Logo Branding: Official LogoDP.png */}
