@@ -209,6 +209,17 @@ export const translations = {
             "Design Tampilan Admin: Panel kontrol terpusat untuk manajemen antrean tiket, penanganan respon, dan riwayat obrolan.",
             "Design Tampilan Chatbot: Antarmuka percakapan asisten virtual cerdas yang responsif, intuitif, dan ramah pengguna.",
           ]
+        },
+        {
+          id: "kinerjahub",
+          title: "KinerjaHub - Dashboard Kinerja Karyawan",
+          desc: "Platform dashboard manajemen kinerja karyawan berbasis React.js dan .NET untuk memantau perkembangan hasil kerja serta rekap capaian staf harian, bulanan, hingga tahunan secara terukur.",
+          details: [
+            "Antarmuka web modern dan responsif dibangun menggunakan React.js dengan alur autentikasi pengguna yang aman.",
+            "Backend RESTful API berkinerja tinggi dikembangkan menggunakan .NET untuk pemrosesan data dan manajemen evaluasi kinerja.",
+            "Pemantauan perkembangan hasil kerja dan rekapitulasi capaian staf secara harian, bulanan, hingga tahunan.",
+            "Dashboard terpusat yang memudahkan evaluasi kinerja karyawan secara objektif dan terukur."
+          ]
         }
       ]
     },
@@ -604,6 +615,17 @@ export const translations = {
             "Dashboard Interface Design: Real-time monitoring of operational status, interaction metrics, and service analytics.",
             "Customer Interface Design: Intuitive self-service portal for visitors to discover information and initiate support.",
             "Admin Interface Design: Centralized management panel for ticketing queues, response configurations, and chat history logs.",
+          ]
+        },
+        {
+          id: "kinerjahub",
+          title: "KinerjaHub - Employee Performance Dashboard",
+          desc: "Employee performance management dashboard platform built with React.js and .NET to monitor work progress and track daily, monthly, and annual staff achievements measurably.",
+          details: [
+            "Modern, responsive web interface built with React.js featuring secure user authentication workflows.",
+            "High-performance RESTful API backend engineered with .NET for structured performance evaluation data processing.",
+            "Real-time monitoring of work progress alongside daily, monthly, and annual staff achievement summaries.",
+            "Centralized dashboard designed to streamline objective and measurable employee performance reviews."
           ]
         }
       ]

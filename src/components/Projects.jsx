@@ -364,6 +364,25 @@ function Projects() {
         : "Design a highly intuitive virtual chatbot interface prototype in Figma to streamline internal operational reporting.",
       fit: "cover",
       bg: "#0c1a2e",
+    },
+    {
+      id: "kinerjahub",
+      size: "large",
+      sizeLabel: "Full Stack • Enterprise Dashboard",
+      categories: ["Full Stack Developer", "Backend Developer", "Web System"],
+      tech: ["React.js", ".NET", "REST API", "Dashboard UI"],
+      color: "#f97316",
+      gradient: "linear-gradient(135deg, #ea580c, #f97316)",
+      image: "/project dandi/KinerjaHub.png",
+      gallery: [],
+      problem: lang === "id"
+        ? "Pengelolaan data kinerja dan rekap capaian staf harian, bulanan, hingga tahunan masih sulit dipantau secara terpusat dan terukur."
+        : "Tracking employee performance and summarizing daily, monthly, and annual staff achievements was difficult to monitor centrally and measurably.",
+      goal: lang === "id"
+        ? "Membangun dashboard manajemen kinerja karyawan modern menggunakan React.js di sisi frontend dan .NET Web API di sisi backend."
+        : "Build a modern employee performance management dashboard powered by a React.js frontend and a .NET Web API backend.",
+      fit: "cover",
+      bg: "#f1f5f9",
     }
   ], [DOKUMENTASI_PHOTOS, lang]);
 
