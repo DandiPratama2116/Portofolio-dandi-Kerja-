@@ -46,88 +46,38 @@ function Contact() {
         );
       }
 
-      const gridTrigger = el.querySelector('.contact-layout-grid');
+      const isMobile = window.innerWidth <= 900;
 
-      // ── Info card slides in from left ──
+      // ── Info card entrance ──
       const infoCard = el.querySelector('.contact-info-card');
       if (infoCard) {
         gsap.fromTo(infoCard,
-          { opacity: 0, x: -45 },
-          { opacity: 1, x: 0, duration: 0.75, ease: 'power2.out',
-            scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
+          isMobile ? { opacity: 0, y: 26 } : { opacity: 0, x: -40 },
+          { opacity: 1, x: 0, y: 0, duration: 0.65, ease: 'power2.out',
+            scrollTrigger: { trigger: infoCard, start: 'top 90%', toggleActions: 'play none none none' }
           }
         );
-        // Info card heading & subtitle
-        const infoHeadings = infoCard.querySelectorAll('h2, h3, h4, .contact-heading, .contact-subtitle');
-        if (infoHeadings.length) {
-          gsap.fromTo(infoHeadings,
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, delay: 0.2, ease: 'power2.out',
-              scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
-            }
-          );
-        }
-        // Contact info items (email, location, etc)
-        const contactItems = infoCard.querySelectorAll('.contact-info-item, .info-item, li');
+
+        const contactItems = infoCard.querySelectorAll('.contact-method-item');
         if (contactItems.length) {
           gsap.fromTo(contactItems,
-            { opacity: 0, x: -20 },
-            { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, delay: 0.3, ease: 'power2.out',
-              scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
-            }
-          );
-        }
-        // Social links
-        const socialLinks = infoCard.querySelectorAll('.social-link, .contact-social a, a');
-        if (socialLinks.length) {
-          gsap.fromTo(socialLinks,
-            { opacity: 0, scale: 0.8 },
-            { opacity: 1, scale: 1, duration: 0.4, stagger: 0.07, delay: 0.4, ease: 'back.out(1.5)',
-              scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.45, stagger: 0.08, delay: 0.12, ease: 'power2.out',
+              scrollTrigger: { trigger: infoCard, start: 'top 90%', toggleActions: 'play none none none' }
             }
           );
         }
       }
 
-      // ── Form card slides in from right ──
+      // ── Form card entrance (triggered independently so mobile stack never hides it) ──
       const formCard = el.querySelector('.contact-form-card');
       if (formCard) {
         gsap.fromTo(formCard,
-          { opacity: 0, x: 45 },
-          { opacity: 1, x: 0, duration: 0.75, ease: 'power2.out',
-            scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
+          isMobile ? { opacity: 0, y: 26 } : { opacity: 0, x: 40 },
+          { opacity: 1, x: 0, y: 0, duration: 0.65, ease: 'power2.out',
+            scrollTrigger: { trigger: formCard, start: 'top 90%', toggleActions: 'play none none none' }
           }
         );
-        // Form labels
-        const labels = formCard.querySelectorAll('label, .form-label');
-        if (labels.length) {
-          gsap.fromTo(labels,
-            { opacity: 0, y: 10 },
-            { opacity: 1, y: 0, duration: 0.4, stagger: 0.06, delay: 0.25, ease: 'power2.out',
-              scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
-            }
-          );
-        }
-        // Form inputs
-        const inputs = formCard.querySelectorAll('input, textarea, select');
-        if (inputs.length) {
-          gsap.fromTo(inputs,
-            { opacity: 0, y: 14 },
-            { opacity: 1, y: 0, duration: 0.45, stagger: 0.07, delay: 0.3, ease: 'power2.out',
-              scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
-            }
-          );
-        }
-        // Submit button
-        const submitBtn = formCard.querySelector('button[type="submit"], .submit-btn');
-        if (submitBtn) {
-          gsap.fromTo(submitBtn,
-            { opacity: 0, y: 18, scale: 0.92 },
-            { opacity: 1, y: 0, scale: 1, duration: 0.5, delay: 0.45, ease: 'back.out(1.5)',
-              scrollTrigger: { trigger: gridTrigger, start: 'top 85%', toggleActions: 'play none none reverse' }
-            }
-          );
-        }
       }
     }, sectionRef);
 
@@ -338,6 +288,15 @@ function Contact() {
           {/* Right Column: Clean Form */}
           <div className="contact-form-col">
             <div className="contact-form-card">
+              <h3 className="contact-card-title">
+                {lang === "id" ? "Kirim Pesan" : "Send a Message"}
+              </h3>
+              <p className="contact-card-desc contact-form-subtitle">
+                {lang === "id"
+                  ? "Isi formulir di bawah ini untuk terhubung langsung via email."
+                  : "Fill out the form below to send a direct message via email."}
+              </p>
+
               {submitted && (
                 <div className="contact-success-banner" role="alert">
                   <CheckCircle2 size={18} className="success-icon" />
