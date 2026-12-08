@@ -168,7 +168,7 @@ code, pre, kbd, samp {
 .global-shapegrid-bg {
   position: fixed;
   inset: 0;
-  width: 100vw;
+  width: 100%;
   height: 100vh;
   z-index: 0;
   pointer-events: none;
@@ -181,8 +181,10 @@ code, pre, kbd, samp {
 }
 
 html, body {
-  max-width: 100vw;
+  max-width: 100%;
   width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -191,12 +193,13 @@ html, body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  max-width: 100vw;
+  max-width: 100%;
   width: 100%;
+  overflow-x: clip;
 }
 
 .container {
-  width: min(1160px, 92vw);
+  width: min(1160px, calc(100% - 32px));
   margin: 0 auto;
   position: relative;
   z-index: 2;
@@ -225,6 +228,9 @@ a {
 .section {
   padding: 48px 0 72px;
   position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   scroll-margin-top: 24px;
 }
 
@@ -350,6 +356,7 @@ a {
   background-color: var(--success);
   display: inline-block;
   position: relative;
+  flex-shrink: 0;
 }
 
 .status-dot::after {
@@ -1007,6 +1014,7 @@ a {
    ────────────────────────────────────────────────────────────────────────── */
 .about-section {
   border-top: none;
+  overflow-x: hidden;
 }
 
 .about-content {
@@ -1043,6 +1051,7 @@ a {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  gap: 0 8px;
   text-align: left !important;
 }
 
@@ -1052,7 +1061,7 @@ a {
 
 .headline-dynamic {
   color: var(--text-primary);
-  margin-left: 6px;
+  margin-left: 0;
 }
 
 .headline-cursor {
@@ -1442,11 +1451,13 @@ a {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
   margin-top: 24px;
   padding-top: 6px;
   border-top: none;
+  width: 100%;
+  max-width: 100%;
 }
 
 .highlight-pill-item {
@@ -1457,6 +1468,8 @@ a {
   border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .highlight-pill-icon {
@@ -1469,6 +1482,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .highlight-pill-title {
@@ -1631,6 +1645,9 @@ a {
   box-shadow: var(--shadow-sm);
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .timeline-card:hover {
@@ -2159,6 +2176,8 @@ a {
   display: flex;
   flex-direction: column;
   transition: all 0.22s ease;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .team-skill-card:hover {
@@ -2325,6 +2344,8 @@ a {
 .projects-gallery-slider-wrap {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
   margin: 16px 0 24px;
   z-index: 1;
 }
@@ -2861,7 +2882,7 @@ a {
   }
   .docs-photo-card {
     width: 100%;
-    max-width: 320px;
+    max-width: 100%;
   }
 }
 
@@ -3707,6 +3728,7 @@ a {
 .cert-section {
   border-top: none;
   position: relative;
+  overflow-x: hidden;
 }
 
 .section-badge-pill {
@@ -3812,6 +3834,8 @@ a {
   transition: all 0.25s ease;
   cursor: pointer;
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .cert-card:hover {
@@ -4289,42 +4313,6 @@ a {
     width: 100%;
     justify-content: center;
   }
-
-  .contact-info-card,
-  .contact-form-card {
-    padding: 20px 16px;
-    border-radius: 16px;
-  }
-
-  .contact-card-title {
-    font-size: 18px;
-  }
-
-  .contact-method-item {
-    padding: 10px 12px;
-    gap: 10px;
-  }
-
-  .method-icon-box {
-    width: 32px;
-    height: 32px;
-  }
-
-  .method-value {
-    font-size: 12px;
-  }
-
-  .form-group input,
-  .form-group textarea {
-    font-size: 16px !important;
-    padding: 11px 12px;
-  }
-
-  .submit-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 13px;
-  }
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
@@ -4332,6 +4320,7 @@ a {
    ────────────────────────────────────────────────────────────────────────── */
 .contact-section {
   border-top: none;
+  overflow-x: hidden;
 }
 
 .contact-layout-grid {
@@ -4339,6 +4328,15 @@ a {
   grid-template-columns: 0.95fr 1.05fr;
   gap: 40px;
   align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
+}
+
+.contact-info-col,
+.contact-form-col {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .contact-info-card {
@@ -4350,6 +4348,9 @@ a {
   padding: 32px;
   box-shadow: var(--shadow-sm);
   transition: all 0.22s ease;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .contact-info-card:hover {
@@ -4489,6 +4490,9 @@ a {
   padding: 32px;
   box-shadow: var(--shadow-sm);
   transition: all 0.22s ease;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .contact-form-card:hover {
@@ -4631,6 +4635,124 @@ a {
 .btn-submit {
   width: 100%;
   margin-top: 6px;
+  padding: 12px 22px;
+  font-weight: 600;
+}
+
+.contact-form-subtitle {
+  margin-bottom: 22px;
+}
+
+@media (max-width: 1024px) {
+  .contact-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 48px 0 56px;
+  }
+
+  .contact-layout-grid {
+    gap: 20px;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .contact-card-title {
+    font-size: 18.5px;
+    margin-bottom: 8px;
+  }
+
+  .contact-card-desc {
+    font-size: 13.5px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .contact-methods-list {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .contact-method-item {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .method-value {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .contact-status-box {
+    padding: 11px 14px;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .contact-form {
+    gap: 15px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px !important;
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 13px 20px;
+    font-size: 15px;
+    border-radius: 12px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 40px 0 48px;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .contact-card-title {
+    font-size: 17.5px;
+  }
+
+  .contact-method-item {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .method-icon-box {
+    width: 34px;
+    height: 34px;
+  }
+
+  .method-value {
+    font-size: 12px;
+  }
+
+  .btn-submit {
+    padding: 13px 18px;
+    font-size: 14.5px;
+  }
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
@@ -4694,6 +4816,11 @@ a {
   grid-template-columns: 1.4fr 1.1fr 1fr;
   gap: 48px;
   align-items: flex-start;
+}
+
+.footer-col {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* ── Brand Column ── */
@@ -4966,12 +5093,15 @@ a {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .footer-email-row .email-link {
   color: var(--text-primary);
   text-decoration: none;
   font-weight: 500;
+  overflow-wrap: anywhere;
   transition: color 0.15s ease;
 }
 
@@ -5598,6 +5728,19 @@ a {
     gap: 28px;
   }
 
+  .about-typewriter-headline {
+    font-size: clamp(1.35rem, 5.4vw, 1.95rem) !important;
+    line-height: 1.25;
+  }
+
+  .headline-dynamic {
+    margin-left: 0;
+  }
+
+  .about-highlights-strip {
+    grid-template-columns: 1fr;
+  }
+
   .about-split-layout {
     flex-direction: column;
     align-items: center;
@@ -5724,6 +5867,7 @@ a {
     width: 38px;
     height: 38px;
     top: 14px;
+    left: 0;
   }
 
   .timeline-card {
@@ -6008,7 +6152,7 @@ a {
   }
 
   .container {
-    width: min(1160px, 94vw);
+    width: calc(100% - 28px);
   }
 
   .about-text-card {
@@ -6065,6 +6209,7 @@ a {
     width: 30px;
     height: 30px;
     top: 10px;
+    left: 0;
   }
 
   .timeline-card {
